@@ -33,7 +33,7 @@ Which Jamf Pro server resources this SDK wraps, and which it doesn't yet. Jamf e
 
 | API | Endpoints wired | Resources covered | Resources in schema | Rough coverage |
 |---|--:|--:|--:|--:|
-| **Classic** (`tenant.classic.*`) | 18 | 16 | 79 | ~20% |
+| **Classic** (`tenant.classic.*`) | 19 | 17 | 79 | ~22% |
 | **Pro** (`tenant.pro.*`) | 4 | 4 | 125 | ~3% |
 
 Pro's 125 resources include 1 whose paths are only in `pro-supplement.json` (`app-installers`): the tenant serves those paths, but Jamf's published schema leaves them out.
@@ -64,6 +64,7 @@ Classic write bodies are **XML strings**.
 | `classic.restricted_software` | `/restrictedsoftware` | `create`, `delete_by_id`, `get_all`, `get_by_id`, `update_by_id` | `/restrictedsoftware` GET; `/restrictedsoftware/id/{id}` DELETE GET POST PUT |
 | `classic.scripts` | `/scripts` | `create`, `delete_by_id`, `get_all`, `get_by_id`, `update_by_id` | `/scripts` GET; `/scripts/id/{id}` DELETE GET POST PUT |
 | `classic.sites` | `/sites` | `create`, `delete_by_id`, `get_all`, `get_by_id`, `update_by_id` | `/sites` GET; `/sites/id/{id}` DELETE GET POST PUT |
+| `classic.users` | `/users` | `create`, `delete_by_id`, `get_all`, `get_by_id`, `update_by_id` | `/users` GET; `/users/id/{id}` DELETE GET POST PUT |
 
 ## Pro — covered (`tenant.pro.*`)
 
@@ -113,6 +114,7 @@ paging, hooks over a lifecycle, `close()` invalidating the token) is checked liv
 | `classic.restricted_software` | Classic | ✅ | ✅ |  |
 | `classic.scripts` | Classic | ✅ | ✅ | `filename` sent without `.sh` and `script_contents` without a trailing newline (server strips both) |
 | `classic.sites` | Classic | ✅ | ✅ | Name-only resource; min ≡ max |
+| `classic.users` | Classic | ✅ | ✅ |  |
 | `pro.app_installers` | Pro | ✅ | ✅ | Undocumented by Jamf; the shapes are the probe's (`make schema-path API=pro PATH=/v1/app-installers/deployments`). Every deployment is `enabled: false`, so nothing reaches a device, and uses the first catalog title from `GET /v1/app-installers/titles` (the spec's `setup`). Min sends the four fields a 400 on `{}` names as required (`name`, `appTitleId`, `deploymentType`, `updateBehavior`). Max adds every other writable field the read-back has, with `updateBehavior: MANUAL` and the title's current version as `selectedVersion` (under `AUTOMATIC` the server blanks `selectedVersion`); `categoryId` and `siteId` are `-1`, the server's none. Left out: `smartGroupId` (the server takes `-1`, but a real group is tenant state the spec's `setup` cannot create and clean up), a non-empty `selfServiceSettings.categories` (the same), and the read-only `titleAvailableInAis`, `latestAvailableVersion` and `versionRemoved`. `get_all`'s pagination is proven live in `sdk_behaviour_live_test.py`. |
 | `pro.dock_items` | Pro | ✅ | ✅ | All fields required; min ≡ max |
 | `pro.mdm` | Pro | N/A | N/A | Verb endpoint (send-command) with no CRUD surface to lifecycle-test |
@@ -125,7 +127,7 @@ paging, hooks over a lifecycle, `close()` invalidating the token) is checked liv
 Resources in the schemas that no wired endpoint's path is in. Adding any of these follows `AGENTS.md` → *How to
 add an endpoint* (start with `make scaffold`).
 
-### Classic (63)
+### Classic (62)
 
 ```
 activationcode, advancedmobiledevicesearches, advancedusersearches, allowedfileextensions, classes,
@@ -140,7 +142,7 @@ mobiledeviceextensionattributes, mobiledevicehistory, mobiledeviceinvitations,
 mobiledeviceprovisioningprofiles, networksegments, patchavailabletitles, patches,
 patchexternalsources, patchinternalsources, patchpolicies, patchreports, patchsoftwaretitles,
 peripherals, peripheraltypes, printers, removablemacaddresses, savedsearches, smtpserver,
-softwareupdateservers, userextensionattributes, usergroups, users, vppaccounts, vppassignments,
+softwareupdateservers, userextensionattributes, usergroups, vppaccounts, vppassignments,
 vppinvitations, webhooks
 ```
 

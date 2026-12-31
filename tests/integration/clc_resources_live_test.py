@@ -306,6 +306,19 @@ SPECS = [
         },
         "unassertable": ("privileges",),  # reads back as lists
     },
+    {
+        "id": "users",
+        "accessor": "users",
+        "root": "user",
+        "min": lambda n: {"name": n},
+        "max": lambda n: {
+            "name": n,
+            "full_name": f"{n} full",
+            "email": f"{n}@example.com",
+            "phone_number": "555-0100",
+            "position": f"{n} position",
+        },
+    },
 ]
 
 # Wired endpoints with no spec, and why; COVERAGE.md shows them as N/A rows.

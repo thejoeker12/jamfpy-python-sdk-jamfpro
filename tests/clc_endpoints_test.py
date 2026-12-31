@@ -23,6 +23,7 @@ CLASSIC_ENDPOINTS = [
     (clc.RestrictedSoftware, "/restrictedsoftware", "restricted_software"),
     (clc.Scripts, "/scripts", "scripts"),
     (clc.Sites, "/sites", "sites"),
+    (clc.Users, "/users", "users"),
 ]
 
 
@@ -49,6 +50,7 @@ EXPECTED_ATTRS = [
     "computer_extension_attributes", "categories", "computer_searches", "scripts",
     "buildings", "packages", "computers", "mobile_devices", "sites", "departments",
     "accounts", "restricted_software",
+    "users",
 ]
 
 
