@@ -659,7 +659,7 @@ Waiting on the owner:
 4. `OWNER-DONE` 2026-10-20: Apache-2.0, with `LICENSE`, `NOTICE` and the PEP 639 `license` / `license-files` fields in `pyproject.toml` (setuptools >= 77).
 5. `OWNER-DONE` 2026-10-20: `pypi-publish.yml` builds with `uv build` on Python 3.13 (it was `python -m build` on 3.12), pinned to the floor by `tests/repo_config_test.py`.
 6. `OWNER-DONE` 2026-10-20: `Tenant` accepts a bare host and puts `https://` in front (`utility.normalise_fqdn`); a value with a scheme is kept as given. An `OAuth`, `BasicAuth` or API built directly still needs the scheme.
-7. `OWNER-PENDING` The README's note under *Install* says the features ship from the next major release and names the current PyPI release; rewrite it when 3.0.0 publishes.
+7. `OWNER-DONE` 2026-12-31: the README's note under *Install* says the features need 3.0.0 or later, rewritten for the 3.0.0 release.
 8. `OWNER-PENDING` This file is about 290 KB: over 110 KB before 2026-10-18, when the handover and the decision index (about 180 KB together) were folded in at the owner's request. A split would help a cold reader (the test-suite description under **Quality gates** alone is a page, and the decision index is only ever grepped); ask before restructuring, because the `jamfpy-dev` skill and EXPANDING.md link to section names here.
 9. `OWNER-DONE` 2026-10-20: 2.7.0 stays unpublished on PyPI (it remains a GitHub release); 3.0.0 is the next PyPI release.
 
@@ -853,7 +853,7 @@ Things the interrogator should know before I am asked:
 - `JamfAuthError.args` holds the raw `Response` on both auth paths (different shapes); `~/.netrc` entries override the
   Bearer header through `requests`' `trust_env`; both pre-existing and recorded, not fixed.
 - `Tenant(fqdn=...)` without a scheme raised a bare `IndexError` (pre-existing) and `pypi-publish.yml` built on 3.12
-  while the package requires 3.13; both fixed 2026-10-20. The README's "next major release" note goes stale at release. All in *Outstanding*.
+  while the package requires 3.13; both fixed 2026-10-20. The README's "next major release" note was rewritten for 3.0.0 on 2026-12-31. All in *Outstanding*.
 - PyPI's latest release is 2.6.0: v2.7.0 is released on GitHub but its publish run was cancelled. The round's PR
   bodies and my status section called 2.7.0 the current release until the index agent caught it on 2026-10-16;
   the README, AGENTS.md and #67 now say 2.6.0. On 2026-10-20 the owner ruled 2.7.0 stays off PyPI (outstanding item 9).

@@ -88,3 +88,9 @@ class Sites(ClassicEndpoint):
     """Endpoint for managing sites in Jamf Pro."""
     _uri = "/sites"
     _name = "sites"
+
+
+class Users(ClassicEndpoint):
+    """Endpoint for managing users in Jamf Pro."""
+    _uri = "/users"
+    _name = "users"

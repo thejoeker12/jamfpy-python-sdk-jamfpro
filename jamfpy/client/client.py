@@ -29,7 +29,8 @@ from ..endpoints.clc_endpoints import (
     MobileDevices,
     Sites,
     Departments,
-    RestrictedSoftware
+    RestrictedSoftware,
+    Users,
 )
 
 from ..endpoints.clc_endpoints_accounts import Accounts
@@ -101,6 +102,7 @@ class ClassicAPI(API):
         self.departments = Departments(self)
         self.accounts = Accounts(self)
         self.restricted_software = RestrictedSoftware(self)
+        self.users = Users(self)
 
 
 

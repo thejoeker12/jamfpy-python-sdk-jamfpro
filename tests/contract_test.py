@@ -33,7 +33,7 @@ from tools.introspect import CONTRACT_ARG, EMPTY_PAGE, dummy_arguments, normalis
 from tools.schemas import HTTP_VERBS, load_classic, load_pro, paths
 
 # Bump when wiring an endpoint in client.py; the methods of a new one are tested automatically.
-EXPECTED_ENDPOINT_COUNT = 22
+EXPECTED_ENDPOINT_COUNT = 23
 KNOWN_ACCESSORS = {
     "classic.buildings", "classic.computers", "classic.policies", "classic.accounts",
     "classic.accounts.users", "classic.accounts.groups",

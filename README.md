@@ -35,9 +35,8 @@ or, in a uv project:
 uv add jamfpy
 ```
 
-The features described here ship from the next major release. The latest PyPI release, 2.6.0 (v2.7.0 exists on GitHub
-but was never published to PyPI), has no request hooks,
-retries, `configure_logging`, `parallelism` or lazy authentication.
+The features described here need 3.0.0 or later. Earlier releases have no request hooks, retries, `configure_logging`,
+`parallelism` or lazy authentication.
 
 ## Quickstart
 
